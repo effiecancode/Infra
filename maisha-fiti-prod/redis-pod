@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-cli
+  labels:
+    app: redis-cli
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis-cli
+  template:
+    metadata:
+      labels:
+        app: redis-cli
+    spec:
+      containers:
+      - name: redis-cli
+        image: redis:7
+        command: ["sleep", "3600"]
+        # Optional: Add environment variables if needed
+        env:
+        - name: REDIS_HOST
+          value: "redis.default.svc.cluster.local"  # Replace with your internal Redis service DNS
+        - name: REDIS_PORT
+          value: "6379"
